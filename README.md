@@ -1,22 +1,50 @@
-<p align="center"><img src="assets/icon.png" width="128" alt="Share VPN icon"></p>
+<p align="center"><img src="docs/banner-en.png" alt="Share VPN for Windows: connect your VPN once on the PC, then share it with a console, phone or laptop, over a LAN cable or a Wi-Fi hotspot"></p>
 
-# Share VPN for Windows
+<h1 align="center">Share VPN for Windows</h1>
 
-**English** | [فارسی](docs/README.fa.md)
+<p align="center">
+  <a href="https://github.com/plaipa/windows-vpn-share/releases"><b>⬇ Download for Windows 10/11</b></a> ·
+  <a href="docs/README.fa.md">فارسی</a> ·
+  <a href="https://github.com/plaipa/mac-vpn-share">macOS version</a>
+</p>
 
-**⬇ [Download the installer (.exe)](https://github.com/plaipa/windows-vpn-share/releases/latest)**
+<p align="center">
+  <a href="https://github.com/plaipa/windows-vpn-share/actions/workflows/build.yml"><img src="https://github.com/plaipa/windows-vpn-share/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
+</p>
 
-Share your PC's **VPN** with a **PlayStation**, other devices on a LAN cable, or phones on a **Wi-Fi hotspot**. This is the Windows version of [Share VPN for macOS](https://github.com/plaipa/mac-vpn-share).
+Consoles and many TVs can't run a VPN app. Share VPN lets them use the one on your PC: connect the VPN in Windows, choose a **LAN port** or the **Wi-Fi hotspot**, and press **Apply**. There is nothing to install on the other device.
 
-<p align="center"><img src="docs/screenshot-en.png" width="480" alt="Share VPN window"></p>
+> [!NOTE]
+> **This is a beta.** The window, VPN detection code and installer have been tried, but sharing a real VPN with real devices hasn't been confirmed yet. If you try it, please [tell us what worked and what didn't](https://github.com/plaipa/windows-vpn-share/issues).
 
-> **Beta:** the window, VPN detection code and installer have been tried, but sharing a real VPN with real devices hasn't been confirmed yet. Reports are welcome.
+## What you can do with it
 
-- Wi-Fi internet → LAN port, LAN internet → Wi-Fi hotspot, or Wi-Fi internet → Wi-Fi hotspot
-- Finds the VPN automatically, or you pick one, or you share the direct connection
-- Sets the hotspot's name and password
-- Applies the sharing again when the VPN reconnects, while the app is open
-- English and Persian (فارسی), with right-to-left layout
+| Your PC gets internet from | Share the VPN through | For example |
+|---|---|---|
+| Wi-Fi | LAN port | A PlayStation connected by cable |
+| LAN cable | Wi-Fi hotspot | Phones, tablets and laptops |
+| Wi-Fi | Wi-Fi hotspot | The same, if your Wi-Fi card can do both at once |
+
+- **Finds the VPN for you.** You can also pick the adapter yourself, or share the direct connection.
+- **Sets up the hotspot**, including its name and password.
+- **Applies the sharing again** when the VPN reconnects, while the app is open.
+- **Protects against a common mistake:** if no VPN is connected, Apply changes nothing.
+- **Speaks English and Persian** (فارسی), with a right-to-left layout.
+- **Free and open source**, with no ads or tracking.
+
+## Get started
+
+<img src="docs/screenshot-en.png" width="360" align="right" alt="Share VPN window with the status, the connection to share, the hotspot settings and the Apply button">
+
+1. **Connect your VPN** on the PC.
+2. Open **Share VPN**. Windows asks for administrator rights, because sharing a connection needs them.
+3. Under **Connection to share**, keep *VPN (auto-detect)* or pick the adapter.
+4. Under **Share it with**, choose the Wi-Fi hotspot or a LAN port.
+5. Press **Apply**, then connect the device. On a LAN cable, leave its network on automatic (DHCP).
+
+To go back to normal, press **Stop sharing**.
+
+<br clear="both">
 
 ## Which VPNs work?
 
@@ -31,31 +59,31 @@ Share VPN shares a VPN that is **already connected**; it doesn't connect the VPN
 
 ## Install
 
-1. Download `Share-VPN-Setup-<version>.exe` from the [latest release](https://github.com/plaipa/windows-vpn-share/releases/latest).
-2. Run it and press **Install**. The installer isn't code-signed, so Windows SmartScreen may warn you: choose **More info → Run anyway**. You can compare the file's SHA-256 with the one in the release notes first.
+Requires 64-bit Windows 10 or 11.
 
-**Smart App Control:** if this Windows 11 protection is on, it can block Share VPN completely, with no *Run anyway* button, because the app isn't code-signed. [Windows can't make an exception for one app](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
+1. Download `Share-VPN-Setup-<version>.exe` from [Releases](https://github.com/plaipa/windows-vpn-share/releases).
+2. Run it and press **Install**.
 
-Requires 64-bit Windows 10 or 11. To remove it, use *Settings → Apps → Installed apps*.
+To remove it, use *Settings → Apps → Installed apps*.
 
-## Use
+**Windows may warn you or block it,** because the installer isn't code-signed yet:
 
-1. **Connect your VPN** on the PC.
-2. Open **Share VPN**. Windows asks for administrator rights, because sharing a connection needs them.
-3. Under **Connection to share**, keep *VPN (auto-detect)* or pick the adapter.
-4. Under **Share it with**, choose the Wi-Fi hotspot or a LAN port.
-5. Press **Apply**, then connect the device. On a LAN cable, leave its network on automatic (DHCP).
+- **SmartScreen:** choose **More info → Run anyway**. You can compare the file's SHA-256 with the one in the release notes first.
+- **Smart App Control:** if this Windows 11 protection is on, it can block Share VPN completely, with no *Run anyway* button. [Windows can't make an exception for one app](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
 
-## Limitations
+## Good to know
 
 - **One output at a time.** Windows shares with either a LAN port or the hotspot, not both.
 - **The port the internet comes in on can't be the output.** Wi-Fi is the exception, if the card can run a hotspot while connected.
-- **WireGuard:** if devices get no internet, edit the tunnel and turn off *Block untunneled traffic (kill-switch)*. It also blocks the devices you share with.
 - **Not a kill switch.** If the VPN drops, shared devices should lose internet, but this isn't verified in every situation. With the hotspot, there is also a short moment between it starting and the VPN routing being applied.
-- **If no VPN is connected, Apply changes nothing**, so devices aren't moved to the direct connection by accident.
 - **After a restart,** open the app and press Apply again.
 - **Other connection sharing is replaced.** Windows allows one shared connection, so Apply turns off any other Internet Connection Sharing on the PC.
-- **PlayStation NAT type** will likely be *Strict* (Type 3). If it's slow, set the console's MTU to 1280.
+
+### If something doesn't work
+
+- **WireGuard is connected, but devices get no internet:** edit the tunnel and turn off *Block untunneled traffic (kill-switch)*. It also blocks the devices you share with.
+- **PlayStation is slow:** set the console's MTU to 1280. Its NAT type will likely be *Strict* (Type 3).
+- **Still stuck?** [Open an issue](https://github.com/plaipa/windows-vpn-share/issues) with your Windows version, VPN type and what the app shows.
 
 ## How it works
 
