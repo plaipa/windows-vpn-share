@@ -2,7 +2,8 @@
 # Uses only the C# compiler that ships with Windows 10/11 (.NET Framework 4.8): nothing to install.
 #   powershell -ExecutionPolicy Bypass -File build.ps1
 #   ... -Test    builds into dist-test\ without the administrator prompt, for trying the window and the installer
-param([switch]$Test)
+#   ... -Thumbprint <id>   signs both files with a code signing certificate from the Windows certificate store
+param([switch]$Test, [string]$Thumbprint, [string]$TimestampServer = 'http://time.certum.pl')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $version = (Get-Content (Join-Path $root 'VERSION') -TotalCount 1).Trim()
@@ -39,10 +40,23 @@ $app = Join-Path $work 'ShareVPN.exe'
     (Join-Path $src 'App.cs') (Join-Path $src 'Engine.cs') (Join-Path $src 'Strings.cs') $versionFile
 if ($LASTEXITCODE -ne 0) { throw 'ShareVPN.exe did not compile' }
 
+function Add-Signature($file) {
+    if (-not $Thumbprint) { return }
+    $cert = Get-ChildItem Cert:\CurrentUser\My, Cert:\LocalMachine\My -CodeSigningCert | Where-Object { $_.Thumbprint -eq $Thumbprint } | Select-Object -First 1
+    if (-not $cert) { throw "No code signing certificate with thumbprint $Thumbprint" }
+    # The timestamp keeps the signature valid after the certificate expires.
+    $s = Set-AuthenticodeSignature -FilePath $file -Certificate $cert -HashAlgorithm SHA256 -IncludeChain All -TimestampServer $TimestampServer
+    if ($s.Status -ne 'Valid') { throw "Signing $(Split-Path -Leaf $file) failed: $($s.StatusMessage)" }
+}
+
+# The app is signed before it goes into the installer, so the installed copy is signed too.
+Add-Signature $app
+
 $setup = Join-Path $work "Share-VPN-Setup-$version.exe"
 $define = if ($Test) { '/define:TESTBUILD' } else { '/define:RELEASE' }
 & $csc $common $define "/out:$setup" "/resource:$app,ShareVPN.exe" (Join-Path $src 'Setup.cs') (Join-Path $src 'Strings.cs') $versionFile
 if ($LASTEXITCODE -ne 0) { throw 'The installer did not compile' }
+Add-Signature $setup
 
 Copy-Item $app, $setup $out -Force
 Get-FileHash -Algorithm SHA256 $setup, $app | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" }
