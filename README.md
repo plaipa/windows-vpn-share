@@ -78,6 +78,14 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 The app and the installer appear in `dist\`.
 
+## Code signing policy
+
+**Current releases are not signed.** We plan to apply for free open source code signing from [SignPath.io](https://about.signpath.io/), with a certificate from [SignPath Foundation](https://signpath.org/). If the project is accepted, this section and the release notes will say which releases are signed.
+
+- Author, reviewer and release approver: [plaipa](https://github.com/plaipa)
+- Only files that GitHub Actions builds from this repository's source will be signed, and each release is approved by hand.
+- Privacy policy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
 ## Legal and privacy
 
 - The app collects no data and has no analytics. It only changes network settings on your PC.
