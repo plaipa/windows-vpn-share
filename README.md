@@ -4,8 +4,18 @@
 
 <p align="center">
   <a href="https://github.com/plaipa/windows-vpn-share/releases"><b>⬇ Download for Windows 10/11</b></a> ·
-  <a href="docs/README.fa.md">فارسی</a> ·
   <a href="https://github.com/plaipa/mac-vpn-share">macOS version</a>
+</p>
+
+<p align="center">
+  <b>English</b> ·
+  <a href="docs/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/README.es.md">Español</a> ·
+  <a href="docs/README.ar.md">العربية</a> ·
+  <a href="docs/README.fr.md">Français</a> ·
+  <a href="docs/README.pt-BR.md">Português</a> ·
+  <a href="docs/README.ru.md">Русский</a> ·
+  <a href="docs/README.fa.md">فارسی</a>
 </p>
 
 <p align="center">

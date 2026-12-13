@@ -6,8 +6,18 @@
 
 <p align="center">
   <a href="https://github.com/plaipa/windows-vpn-share/releases"><b>⬇ دانلود برای ویندوز ۱۰ و ۱۱</b></a> ·
-  <a href="../README.md">English</a> ·
   <a href="https://github.com/plaipa/mac-vpn-share">نسخهٔ مک</a>
+</p>
+
+<p align="center">
+  <a href="../README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.pt-BR.md">Português</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <b>فارسی</b>
 </p>
 
 روی کنسول‌ها و خیلی از تلویزیون‌ها نمی‌شود اپ VPN نصب کرد. با Share VPN می‌توانند از VPN کامپیوتر شما استفاده کنند: VPN را در ویندوز وصل کنید، **پورت لن** یا **هات‌اسپات وای‌فای** را انتخاب کنید و **اعمال** را بزنید. روی دستگاه دیگر لازم نیست چیزی نصب کنید.
