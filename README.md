@@ -15,7 +15,7 @@
 Consoles and many TVs can't run a VPN app. Share VPN lets them use the one on your PC: connect the VPN in Windows, choose a **LAN port** or the **Wi-Fi hotspot**, and press **Apply**. There is nothing to install on the other device.
 
 > [!NOTE]
-> **This is a beta.** The window, VPN detection code and installer have been tried, but sharing a real VPN with real devices hasn't been confirmed yet. If you try it, please [tell us what worked and what didn't](https://github.com/plaipa/windows-vpn-share/issues).
+> The window, VPN detection code and installer have been tried, but sharing a real VPN with real devices hasn't been confirmed yet. If you try it, please [tell us what worked and what didn't](https://github.com/plaipa/windows-vpn-share/issues).
 
 ## What you can do with it
 
@@ -66,10 +66,31 @@ Requires 64-bit Windows 10 or 11.
 
 To remove it, use *Settings → Apps → Installed apps*.
 
-**Windows may warn you or block it,** because the installer isn't code-signed yet:
+### If Windows blocks the installer or shows an error
 
-- **SmartScreen:** choose **More info → Run anyway**. You can compare the file's SHA-256 with the one in the release notes first.
-- **Smart App Control:** if this Windows 11 protection is on, it can block Share VPN completely, with no *Run anyway* button. [Windows can't make an exception for one app](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
+The installer isn't code-signed, so Windows may stop it. Find the message you see:
+
+| What you see | What to do |
+|---|---|
+| **"Windows protected your PC"** (SmartScreen) | Press **More info**, then **Run anyway**. |
+| **Smart App Control** blocked it, and there is no *Run anyway* button | See [below](#smart-app-control). |
+| Your browser stops the download | Open the browser's download list and choose to keep the file. |
+| Windows asks for administrator rights | Press **Yes**. Without an administrator account, the app can't be installed. |
+| **"Setup couldn't finish"** and a message that Share VPN is open | Close Share VPN and press **Install** again. |
+| **"Setup couldn't finish"** with another message | Restart the PC and try again. If it repeats, [open an issue](https://github.com/plaipa/windows-vpn-share/issues) with the exact text and your Windows version. |
+
+Only continue if you downloaded the file from [this project's Releases page](https://github.com/plaipa/windows-vpn-share/releases). To check it, run this in PowerShell in the download folder and compare the result with the SHA-256 in the release notes:
+
+```powershell
+Get-FileHash .\Share-VPN-Setup-*.exe
+```
+
+#### Smart App Control
+
+This Windows 11 protection blocks unsigned apps it doesn't recognize, and [Windows can't make an exception for one app](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions). You can:
+
+- **Leave it on** and use Share VPN on another PC, or wait for a signed version. This is the safer choice.
+- **Turn it off** in *Windows Security → App & browser control → Smart App Control settings*. This lowers protection for every app, not only this one. Microsoft says recent Windows updates let you turn it back on without reinstalling Windows, so update Windows first. Share VPN may be blocked again once it is back on.
 
 ## Good to know
 
