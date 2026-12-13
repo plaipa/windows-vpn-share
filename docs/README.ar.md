@@ -2,7 +2,7 @@
 
 <p align="center"><img src="banner-en.png" alt="Share VPN لنظام ويندوز: اتصل بالـ VPN مرة واحدة على الكمبيوتر ثم شاركه مع جهاز ألعاب أو هاتف أو كمبيوتر محمول عبر كابل LAN أو نقطة اتصال Wi-Fi"></p>
 
-<h1 align="center">Share VPN لنظام ويندوز</h1>
+<h1 align="center">&rlm;Share VPN لنظام ويندوز</h1>
 
 <p align="center">
   <a href="https://github.com/plaipa/windows-vpn-share/releases"><b>⬇ تنزيل لويندوز 10 و11</b></a> ·
