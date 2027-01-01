@@ -63,6 +63,7 @@ namespace ShareVPN
         public bool IcsReadable;     // false without administrator rights
         public string IcsPublicId;   // what Windows is really sharing right now
         public string IcsPrivateId;
+        public bool IcsRunning;      // the sharing service is up; the two ids above stay set even when it is not
 
         public Adapter ById(string id)
         {
@@ -425,6 +426,7 @@ namespace ShareVPN
 
         static void ReadIcs(Snapshot s)
         {
+            s.IcsRunning = SharingServiceRunning();
             if (!IsAdmin()) return;
             try
             {
@@ -470,12 +472,44 @@ namespace ShareVPN
         {
             List<IcsConnection> list = IcsConnections();
             foreach (IcsConnection c in list) if (c.Shared) c.Disable(); // Windows allows one shared connection at a time
+            ForgetRemovedAdapters();
             Find(list, from).Enable(IcsPublic);
             Find(list, to).Enable(IcsPrivate);
 
             List<IcsConnection> check = IcsConnections();
             IcsConnection a = Find(check, from), b = Find(check, to);
             if (!a.Shared || a.Role != IcsPublic || !b.Shared || b.Role != IcsPrivate) throw new ShareException("err_ics_verify");
+        }
+
+        /// <summary>
+        /// Many VPN apps create a new adapter on every connect. Windows keeps the old one marked as shared, where
+        /// EnumEveryConnection no longer lists it, and then refuses to share anything else (0x80040201).
+        /// Call it after every listed connection is turned off: whatever is still marked belongs to a removed adapter.
+        /// </summary>
+        static void ForgetRemovedAdapters()
+        {
+            try
+            {
+                using (var q = new ManagementObjectSearcher(@"root\Microsoft\HomeNet",
+                           "SELECT * FROM HNet_ConnectionProperties WHERE IsIcsPublic = TRUE OR IsIcsPrivate = TRUE"))
+                using (ManagementObjectCollection rows = q.Get())
+                    foreach (ManagementObject row in rows)
+                        using (row)
+                        {
+                            row["IsIcsPublic"] = false;
+                            row["IsIcsPrivate"] = false;
+                            row.Put();
+                        }
+            }
+            catch (ManagementException) { }  // sharing may still work; if not, EnableSharing reports the error
+            catch (COMException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+
+        static bool SharingServiceRunning()
+        {
+            try { using (var svc = new ServiceController("SharedAccess")) return svc.Status == ServiceControllerStatus.Running; }
+            catch (InvalidOperationException) { return false; }
         }
 
         static void EnsureSharingService(bool restart)
@@ -596,9 +630,9 @@ namespace ShareVPN
                 if (!s.HotspotOn) return false;
                 if (!source.IsVpn) return s.IcsPublicId == null || s.IcsPublicId == source.Id;
                 Adapter spot = s.ById(s.IcsPrivateId);
-                return s.IcsPublicId == source.Id && spot != null && spot.IsHotspot;
+                return s.IcsRunning && s.IcsPublicId == source.Id && spot != null && spot.IsHotspot;
             }
-            return s.IcsPublicId == source.Id && s.IcsPrivateId == State.Output;
+            return s.IcsRunning && s.IcsPublicId == source.Id && s.IcsPrivateId == State.Output;
         }
     }
 
